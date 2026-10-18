@@ -72,7 +72,13 @@
             includeAiTools.enable = true;
           };
 
-          discord = {
+          voip = {
+            discord = {
+              enable = true;
+              canary = false;
+            };
+            webcord.enable = false;
+            fluxer.enable = true;
             useCustomClients = true;
           };
 

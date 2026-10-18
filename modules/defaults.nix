@@ -334,8 +334,14 @@ in
             _module.args = { inherit pkgs-stable; };
 
             nixpkgs = {
-              overlays = [ inputs.hytale-launcher.overlays.default ];
-              config.allowUnfree = true;
+              overlays = with inputs; [
+                hytale-launcher.overlays.default
+                fluxer.overlays.default
+              ];
+              config = {
+                allowUnfree = true;
+                permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
+              };
             };
             programs.home-manager.enable = true;
 

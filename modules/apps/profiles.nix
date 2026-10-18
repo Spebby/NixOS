@@ -1,7 +1,7 @@
 { __findFile, ... }: {
   my.apps._.profiles._ = {
     common-use.includes = [
-      <my/apps/discord>
+      <my/apps/voip>
       <my/apps/firefox>
       <my/apps/hardware-tools>
     ];
