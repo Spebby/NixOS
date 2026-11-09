@@ -8,6 +8,7 @@
       <my/ssh/client>
       <my/system/openssl>
       <my/system/virt/podman>
+      <my/system/virt/docker>
     ];
     desktop.includes = [
       <my/profiles/workstation>

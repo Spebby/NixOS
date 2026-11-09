@@ -147,6 +147,16 @@
       };
     };
 
+    pixelsort = {
+      url = "github:Spebby/pixelsort";
+      #url = "path:/home/thom/Projects/pixelsort";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        git-hooks.follows = "git-hooks";
+        flake-utils.follows = "devshells/flake-utils";
+      };
+    };
+
     nix-gaming = {
       url = "github:fufexan/nix-gaming";
       inputs = {

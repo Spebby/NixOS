@@ -16,8 +16,6 @@
 
       <my/apps/productivity/core>
       <my/apps/productivity/writing>
-
-      <my/system/virt/docker>
     ];
 
     nixos = {
@@ -104,7 +102,11 @@
         };
 
         home = {
-          packages = with pkgs; [ hytale-launcher ];
+          packages = with pkgs; [
+            hytale-launcher
+            pixelsort
+            pixelsort-cli
+          ];
           sessionVariables = {
             TERMINAL = "kitty";
             EDITOR = lib.mkForce "nvim";

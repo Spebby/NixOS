@@ -18,11 +18,6 @@
         nftables.enable = true;
         wireguard.enable = true;
         resolvconf.enable = false;
-        firewall.trustedInterfaces = [
-          "virbr0"
-          "podman0"
-          "docker0"
-        ];
       };
 
       environment.systemPackages = [ pkgs.iptables ];

@@ -138,14 +138,6 @@ in
               };
             };
 
-            boot = {
-              initrdSystemd = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Use systemd in initrd (enables TPM2, LUKS2 with systemd-cryptenroll, etc.).";
-              };
-            };
-
             memory = {
               zramSwap = lib.mkOption {
                 type = lib.types.bool;
@@ -156,6 +148,19 @@ in
                 type = lib.types.int;
                 default = 50;
                 description = "Percentage of RAM to allocate for zram swap (when zramSwap is enabled).";
+              };
+            };
+
+            keyboard = {
+              via = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Enable VIA keyboard configuration support.";
+              };
+              qmk = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Enable QMK keyboard configuration support.";
               };
             };
 
@@ -193,20 +198,33 @@ in
 
           config = {
             _module.args = { inherit pkgs-stable; };
-            hardware.enableRedistributableFirmware = true;
+            hardware = {
+              enableRedistributableFirmware = true;
+              keyboard.qmk.enable = cfg.keyboard.qmk;
+            };
 
-            programs.zsh.enable = true;
+            programs = {
+              appimage = {
+                enable = true;
+                binfmt = true;
+              };
+              zsh.enable = true;
+            };
             users.defaultUserShell = pkgs.zsh;
 
             environment = {
               binsh = lib.mkIf (cfg.shell.binSh != null) "${cfg.shell.binSh}/bin/sh";
               defaultPackages = lib.mkForce cfg.shell.defaultPackages;
               extraOutputsToInstall = lib.mkForce cfg.docs.extraOutputsToInstall;
-              systemPackages = with pkgs; [
-                git
-                nix-your-shell
-                jq
-              ];
+              systemPackages =
+                with pkgs;
+                [
+                  git
+                  nix-your-shell
+                  jq
+                ]
+                ++ lib.optionals cfg.keyboard.qmk [ pkgs.qmk ]
+                ++ lib.optionals cfg.keyboard.via [ pkgs.via ];
 
               # TODO: This is seemingly a 6 year old bug... but zsh, graphical shell, something or the other
               # prevents sessionVariables set in home-manager from overriding nixos set ones.
@@ -219,6 +237,9 @@ in
             };
 
             services = {
+              # QMK's hardware option installs qmk-udev-rules.
+              # VIA has no equivalent NixOS option, so install its rules directly.
+              udev.packages = lib.optionals cfg.keyboard.via [ pkgs.via ];
               avahi.enable = cfg.network.avahi;
               dbus.implementation = cfg.dbus.implementation;
             };
@@ -240,7 +261,6 @@ in
             };
 
             system.stateVersion = stateVersion;
-            boot.initrd.systemd.enable = cfg.boot.initrdSystemd;
           };
         };
 
@@ -337,6 +357,7 @@ in
               overlays = with inputs; [
                 hytale-launcher.overlays.default
                 fluxer.overlays.default
+                pixelsort.overlays.default
               ];
               config = {
                 allowUnfree = true;

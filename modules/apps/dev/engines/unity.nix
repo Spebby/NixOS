@@ -28,13 +28,22 @@
         home.packages =
           with pkgs;
           [
-            (pkgs.unityhub.override {
-              extraLibs =
-                pkgs: with pkgs; [
-                  harfbuzz
-                  libogg
-                ];
-            })
+            (
+              (pkgs.unityhub.override {
+                extraLibs =
+                  pkgs: with pkgs; [
+                    harfbuzz
+                    libogg
+                  ];
+              }).overrideAttrs
+                (old: {
+                  postInstall = (old.postInstall or "") + ''
+                    wrapProgram $out/opt/unityhub/unityhub \
+                      --prefix LD_LIBRARY_PATH : "${pkgs.ncurses}/lib"
+                  '';
+                })
+            )
+            # Temp fix for https://github.com/NixOS/nixpkgs/issues/561247
           ]
           ++ lib.optionals cfg.usePlastic [ plasticscm-client-complete ];
 

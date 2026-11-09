@@ -177,7 +177,7 @@
               # Chameleon
               "{3579f63b-d8ee-424f-bbb6-6d0ce3285e6a}" = {
                 install_url = "chameleon-ext";
-                installation_mode = "force_installed";
+                installation_mode = "normal_installed";
               };
 
               # GMail Checker
@@ -219,7 +219,7 @@
               # Tabliss
               "extension@tabliss.io" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/tabliss/latest.xpi";
-                installation_mode = "force_installed";
+                installation_mode = "normal_installed";
               };
 
               # Return YouTube Dislikes

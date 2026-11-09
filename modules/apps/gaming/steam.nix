@@ -1,10 +1,22 @@
 {
   my.apps._.steam = {
-    nixos = { pkgs, ... }: {
-      programs.steam = {
-        extraPackages = [ pkgs.steamtinkerlaunch ];
+    nixos =
+      { pkgs, ... }:
+      let
+        steamFixed = pkgs.steam.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            substituteInPlace $out/share/applications/steam.desktop \
+              --replace-fail 'PrefersNonDefaultGPU=true' 'PrefersNonDefaultGPU=false' \
+              --replace-fail 'X-KDE-RunOnDiscreteGpu=true' 'X-KDE-RunOnDiscreteGpu=false'
+          '';
+        });
+      in
+      {
+        programs.steam = {
+          package = steamFixed;
+          extraPackages = [ pkgs.steamtinkerlaunch ];
+        };
       };
-    };
 
     homeManager =
       {

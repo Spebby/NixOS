@@ -79,6 +79,7 @@ in
   my.apps._.shell.homeManager =
     {
       config,
+      host,
       lib,
       pkgs,
       ...
@@ -88,6 +89,14 @@ in
     in
     {
       options.my.apps._.shell = {
+        nix = {
+          flakeDir = lib.mkOption {
+            type = lib.types.str;
+            default = "${config.home.homeDirectory}/nix";
+            description = "Path to the Nix flake directory.";
+          };
+        };
+
         zsh = {
           enable = lib.mkOption {
             type = lib.types.bool;
@@ -144,11 +153,12 @@ in
             microfetch = "microfetch && echo";
             ".." = "cd ..";
             vim = lib.getExe inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default;
-            ls = "eza --group-directories-first --icons";
+            ls = "eza --group-directories-first --icons=auto";
             cat = "bat";
             grep = "rg";
             firefox = "exec firefox";
             xev = "wev";
+            nr = "nix repl ~/nix";
           }
           // cfg.zsh.extraAliases;
 
@@ -156,7 +166,15 @@ in
           history.path = "${config.xdg.dataHome}/zsh/history";
 
           # it may be worth eventually translating over the vicmd and zle-keymap stuff in the old config
-          initContent = "" + cfg.zsh.extraInitContent;
+          initContent = ''
+            export NIX_FLAKE="${cfg.nix.flakeDir}"
+            export NIX_HOST="${host.name}"
+
+            function ne() {
+            	nix eval "''${NIX_FLAKE}#nixosConfigurations.''${NIX_HOST}.config.$1" "''${@:2}"
+            }
+          ''
+          + cfg.zsh.extraInitContent;
         };
 
         programs.starship = lib.mkIf cfg.starship.enable {

@@ -42,12 +42,20 @@
   # networking.interfaces.wlp8s0.useDHCP = lib.mkDefault true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-
-  hardware.nvidia = {
-    open = true;
-    modesetting.enable = true;
+  hardware = {
+    cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+    nvidia = {
+      open = true;
+      modesetting.enable = true;
+      prime = {
+        nvidiaBusId = "PCI:1@0:0:0";
+        amdgpuBusId = "PCI:20@0:0:0";
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+      };
+    };
   };
-
   services.xserver.videoDrivers = [ "nvidia" ];
 }

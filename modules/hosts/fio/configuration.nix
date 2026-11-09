@@ -31,6 +31,7 @@
       #<my/services/plex>
       #<my/ai/llama>
       <my/desktops/cosmic>
+      <my/desktops/gnome>
     ];
 
     nixos =
@@ -64,7 +65,7 @@
             extraConfig = "DeviceScale=1.5";
           };
 
-          kernelPackages = pkgs.linuxPackages_zen;
+          kernelPackages = pkgs.linuxPackages_latest;
         };
 
         nix.gc = {

@@ -16,7 +16,7 @@
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = true;
-      settings.Gerneral = {
+      settings.General = {
         JustWorksRepairing = "always";
         FastConnectable = true;
       };
