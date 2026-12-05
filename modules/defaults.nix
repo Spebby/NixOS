@@ -17,6 +17,11 @@ in
   # Enable HM for users by default
   den = {
     schema = {
+      host.includes = [
+        <den/user-aspects>
+        <den/mutual-provider>
+      ];
+
       user.classes = lib.mkDefault [ "homeManager" ];
       hm-host.nixos =
         { config, ... }:
@@ -24,17 +29,19 @@ in
           cfg = config.den.ctx.hm-host;
         in
         {
-          options.den.ctx.hm-host = {
-            homeManager = {
-              useUserPackages = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Install home-manager packages into the user profile rather than home.packages.";
-              };
-              useGlobalPkgs = lib.mkOption {
-                type = lib.types.bool;
-                default = false;
-                description = "Use the system nixpkgs in home-manager (avoids a second nixpkgs eval).";
+          options = {
+            den.ctx.hm-host = {
+              homeManager = {
+                useUserPackages = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                  description = "Install home-manager packages into the user profile rather than home.packages.";
+                };
+                useGlobalPkgs = lib.mkOption {
+                  type = lib.types.bool;
+                  default = false;
+                  description = "Use the system nixpkgs in home-manager (avoids a second nixpkgs eval).";
+                };
               };
             };
           };
@@ -72,126 +79,133 @@ in
         {
           imports = [ inputs.disko.nixosModules.disko ];
 
-          options.den.default = {
-            shell = {
-              binSh = lib.mkOption {
-                type = lib.types.nullOr lib.types.package;
-                default = pkgs.bashInteractive;
-                description = ''
-                  Package whose bin/sh is used as /bin/sh.
-                  Set to null to leave /bin/sh at its NixOS default (bash).
-                '';
-                example = lib.literalExpression "pkgs.busybox";
-              };
-              defaultPackages = lib.mkOption {
-                type = lib.types.listOf lib.types.package;
-                default = [ ];
-                description = ''
-                  Contents of <option>environment.defaultPackages</option>.
-                  Defaults to empty (lean installs); add e.g. pkgs.nano if needed.
-                '';
-              };
+          options = {
+            users.privilegedGroups = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
             };
 
-            locale = {
-              defaultLocale = lib.mkOption {
-                type = lib.types.str;
-                default = "en_US.UTF-8";
-                description = "System-wide default locale.";
+            den.default = {
+              shell = {
+                binSh = lib.mkOption {
+                  type = lib.types.nullOr lib.types.package;
+                  default = pkgs.bashInteractive;
+                  description = ''
+                    Package whose bin/sh is used as /bin/sh.
+                    Set to null to leave /bin/sh at its NixOS default (bash).
+                  '';
+                  example = lib.literalExpression "pkgs.busybox";
+                };
+                defaultPackages = lib.mkOption {
+                  type = lib.types.listOf lib.types.package;
+                  default = [ ];
+                  description = ''
+                    Contents of <option>environment.defaultPackages</option>.
+                    Defaults to empty (lean installs); add e.g. pkgs.nano if needed.
+                  '';
+                };
               };
-              supportedLocales = lib.mkOption {
-                type = lib.types.listOf lib.types.str;
-                default = [ "all" ];
-                description = "Locales to generate. \"all\" is convenient but slow to build; narrow this on constrained hosts.";
-                example = [
-                  "en_US.UTF-8/UTF-8"
-                  "ja_JP.UTF-8/UTF-8"
-                ];
-              };
-              timeZone = lib.mkOption {
-                type = lib.types.str;
-                default = "America/Los_Angeles";
-                description = "System time zone.";
-                example = "Europe/London";
-              };
-            };
 
-            network = {
-              avahi = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Enable Avahi mDNS/DNS-SD for local network discovery.";
+              locale = {
+                defaultLocale = lib.mkOption {
+                  type = lib.types.str;
+                  default = "en_US.UTF-8";
+                  description = "System-wide default locale.";
+                };
+                supportedLocales = lib.mkOption {
+                  type = lib.types.listOf lib.types.str;
+                  default = [ "all" ];
+                  description = "Locales to generate. \"all\" is convenient but slow to build; narrow this on constrained hosts.";
+                  example = [
+                    "en_US.UTF-8/UTF-8"
+                    "ja_JP.UTF-8/UTF-8"
+                  ];
+                };
+                timeZone = lib.mkOption {
+                  type = lib.types.str;
+                  default = "America/Los_Angeles";
+                  description = "System time zone.";
+                  example = "Europe/London";
+                };
               };
-            };
 
-            dbus = {
-              implementation = lib.mkOption {
-                type = lib.types.enum [
-                  "broker"
-                  "dbus"
-                ];
-                default = "broker";
-                description = ''
-                  D-Bus implementation to use.
-                  "broker" (dbus-broker) is lower overhead and the modern default.
-                '';
+              network = {
+                avahi = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                  description = "Enable Avahi mDNS/DNS-SD for local network discovery.";
+                };
               };
-            };
 
-            memory = {
-              zramSwap = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Enable zram-based compressed swap.";
+              dbus = {
+                implementation = lib.mkOption {
+                  type = lib.types.enum [
+                    "broker"
+                    "dbus"
+                  ];
+                  default = "broker";
+                  description = ''
+                    D-Bus implementation to use.
+                    "broker" (dbus-broker) is lower overhead and the modern default.
+                  '';
+                };
               };
-              zramPercent = lib.mkOption {
-                type = lib.types.int;
-                default = 50;
-                description = "Percentage of RAM to allocate for zram swap (when zramSwap is enabled).";
-              };
-            };
 
-            keyboard = {
-              via = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Enable VIA keyboard configuration support.";
+              memory = {
+                zramSwap = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                  description = "Enable zram-based compressed swap.";
+                };
+                zramPercent = lib.mkOption {
+                  type = lib.types.int;
+                  default = 50;
+                  description = "Percentage of RAM to allocate for zram swap (when zramSwap is enabled).";
+                };
               };
-              qmk = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Enable QMK keyboard configuration support.";
-              };
-            };
 
-            docs = {
-              extraOutputsToInstall = lib.mkOption {
-                type = lib.types.listOf lib.types.str;
-                default = [
-                  "man"
-                  "info"
-                ];
-                description = "Extra package outputs to install globally. Keep this lean to avoid pulling heavyweight doc outputs.";
+              keyboard = {
+                via = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                  description = "Enable VIA keyboard configuration support.";
+                };
+                qmk = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                  description = "Enable QMK keyboard configuration support.";
+                };
               };
-              doc = lib.mkOption {
-                type = lib.types.bool;
-                default = false;
-                description = "Build and install HTML/PDF documentation.";
-              };
-              info = lib.mkOption {
-                type = lib.types.bool;
-                default = false;
-                description = "Build and install GNU info pages.";
-              };
-              man = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Build and install man pages.";
-              };
-              nixosOptions = lib.mkOption {
-                type = lib.types.bool;
-                default = false;
-                description = "Build the NixOS options doc (expensive; disable on constrained hosts).";
+
+              docs = {
+                extraOutputsToInstall = lib.mkOption {
+                  type = lib.types.listOf lib.types.str;
+                  default = [
+                    "man"
+                    "info"
+                  ];
+                  description = "Extra package outputs to install globally. Keep this lean to avoid pulling heavyweight doc outputs.";
+                };
+                doc = lib.mkOption {
+                  type = lib.types.bool;
+                  default = false;
+                  description = "Build and install HTML/PDF documentation.";
+                };
+                info = lib.mkOption {
+                  type = lib.types.bool;
+                  default = false;
+                  description = "Build and install GNU info pages.";
+                };
+                man = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                  description = "Build and install man pages.";
+                };
+                nixosOptions = lib.mkOption {
+                  type = lib.types.bool;
+                  default = false;
+                  description = "Build the NixOS options doc (expensive; disable on constrained hosts).";
+                };
               };
             };
           };
@@ -208,6 +222,7 @@ in
                 enable = true;
                 binfmt = true;
               };
+              tack.enable = true;
               zsh.enable = true;
             };
             users.defaultUserShell = pkgs.zsh;

@@ -31,7 +31,6 @@
       #<my/services/plex>
       #<my/ai/llama>
       <my/desktops/cosmic>
-      <my/desktops/gnome>
     ];
 
     nixos =

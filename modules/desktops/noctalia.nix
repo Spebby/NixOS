@@ -6,7 +6,7 @@
     in
     {
       packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        myNoctalia = inputs.wrapper-modules.wrappers.noctalia-shell.wrap {
+        myNoctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
           inherit pkgs;
           inherit (noctaliaCfg) settings;
         };

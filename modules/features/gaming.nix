@@ -2,7 +2,7 @@
 { my, inputs, ... }: {
   my.gaming.provides = {
     min = {
-      includes = [ my.batteries._.privileged-user ];
+      includes = [ my.batteries.privileged-user ];
       nixos =
         {
           pkgs,
