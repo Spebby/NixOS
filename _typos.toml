@@ -1,3 +1,11 @@
+[files]
+extend-exclude = [
+  ".tack/"
+]
+
+[type.shell]
+extend-glob = ["*.envrc"]
+
 [default.extend-words]
 substituters = "substituters"
 facter = "facter"

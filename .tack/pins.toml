@@ -1,0 +1,137 @@
+[shorturls]
+gh = "github:{path}"
+spebby = "gh:Spebby/{path}"
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+nixpkgs = [ "nixpkgs", "nixpkgs-unstable"]
+nixpkgs-stable = "nixpkgs-stable"
+flake-utils = "flake-utils"
+flake-parts = "flake-parts"
+flake-compat = "flake-compat"
+nix-index-database = "nix-index-database"
+git-hooks = ["git-hooks", "pre-commit", "pre-commit-hooks"]
+home-manager = "home-manager"
+hyprland = "hyprland"
+rust-overlay = "rust-overlay"
+stylix = "stylix"
+
+# auto-dedup
+aquamarine          = "aquamarine"
+systems             = "default"
+hyprcursor          = "hyprcursor"
+hyprgraphics        = "hyprgraphics"
+hyprland-guiutils   = "hyprland-guiutils"
+hyprland-protocols  = "hyprland-protocols"
+hyprlang            = "hyprlang"
+hyprtoolkit         = "hyprtoolkit"
+hyprutils           = "hyprutils"
+hyprwayland-scanner = "hyprwayland-scanner"
+hyprwire            = "hyprwire"
+niri                = ["niri-stable", "niri-unstable"]
+xdph                = "xdg-desktop-portal-hyprland"
+xwayland-satellite  = ["xwayland-satellite-stable", "xwayland-satellite-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+[inputs.nixpkgs]
+url = "gh:nixos/nixpkgs/nixos-unstable"
+patches = ["https://github.com/NixOS/nixpkgs/pull/593357"]
+
+[inputs.nixpkgs-stable]
+url = "gh:nixos/nixpkgs/nixos-26.05"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager/master"
+
+[inputs.nixstuff]
+url = "git+https://tangled.org/quasigod.xyz/nixstuff"
+
+[inputs.disko]
+url = "gh:nix-community/disko/latest"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+patches = ["https://github.com/hercules-ci/flake-parts/pull/357"]
+
+[inputs.import-tree]
+url = "gh:vic/import-tree"
+
+[inputs.den]
+url = "gh:vic/den/latest"
+
+[inputs.flake-aspects]
+url = "gh:vic/flake-aspects/latest"
+
+[inputs.lanzaboote]
+url = "gh:nix-community/lanzaboote"
+
+[inputs.nixos-hardware]
+url = "gh:NixOS/nixos-hardware/master"
+
+[inputs.cosmic-manager]
+url = "gh:HeitorAugustoLN/cosmic-manager"
+
+[inputs.hyprland]
+url = "gh:hyprwm/Hyprland"
+
+[inputs.hyprland-plugins]
+url = "gh:hyprwm/hyprland-plugins"
+
+[inputs.hyprland-unity-fix]
+url = "gh:nnra6864/HyprlandUnityFix"
+
+[inputs.niri]
+url = "gh:sodiboo/niri-flake"
+
+[inputs.stylix]
+url = "gh:nix-community/stylix"
+
+[inputs.silentSDDM]
+url = "gh:uiriansan/SilentSDDM/cfb0e3eb380cfc61e73ad4bce90e4dcbb9400291"
+
+[inputs.nix-alien]
+url = "gh:thiagokokada/nix-alien"
+
+[inputs.sops-nix]
+url = "gh:Mic92/sops-nix"
+
+[inputs.wrapper-modules]
+url = "gh:BirdeeHub/nix-wrapper-modules"
+
+[inputs.git-hooks]
+url = "gh:cachix/git-hooks.nix"
+
+[inputs.devshells]
+url = "spebby:devshells"
+
+[inputs.nix-flatpack]
+url = "gh:gmodena/nix-flatpak/?ref=latest"
+
+[inputs.nixvim]
+url = "spebby:nixvim"
+
+[inputs.pixelsort]
+url = "spebby:pixelsort"
+
+[inputs.nix-gaming]
+url = "gh:fufexan/nix-gaming"
+
+[inputs.hytale-launcher]
+url = "gh:visoredkon/hytale-launcher-flake"
+
+[inputs.fluxer]
+url = "gh:Hy4ri/fluxer-flake"
+
+[inputs.nix-index-database]
+url = "gh:nix-community/nix-index-database"

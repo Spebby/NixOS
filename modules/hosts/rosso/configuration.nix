@@ -5,9 +5,6 @@
         thom = { };
       };
 
-      instantiate =
-        args: inputs.nixpkgs-patcher.lib.nixosSystem ({ nixpkgsPatcher.inputs = inputs; } // args);
-
       displays = {
         eDP-1 = {
           primary = true;

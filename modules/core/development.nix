@@ -16,7 +16,10 @@
           };
           statix = {
             enable = true;
-            settings.ignore = [ "flake.lock" ];
+            settings.ignore = [
+              ".tack"
+              "flake.lock"
+            ];
           };
           deadnix.enable = false;
           nil.enable = true;

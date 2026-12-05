@@ -169,6 +169,8 @@ in
           initContent = ''
             export NIX_FLAKE="${cfg.nix.flakeDir}"
             export NIX_HOST="${host.name}"
+            export GH_TOKEN="$(gh auth token)"
+            export TACK_NIX_CONF_TOKENS=1
 
             function ne() {
             	nix eval "''${NIX_FLAKE}#nixosConfigurations.''${NIX_HOST}.config.$1" "''${@:2}"
