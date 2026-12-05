@@ -2,6 +2,7 @@
   den.aspects.thom = {
     includes = [
       <den/primary-user>
+      <my/batteries/privileged-user>
       <my/apps/profiles/common-use>
       <my/apps/profiles/dev/all>
       <my/apps/profiles/art/modelling>
