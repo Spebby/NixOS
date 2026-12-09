@@ -1,0 +1,40 @@
+/* Square Firefox interface corners; no palette, spacing or website changes. */
+:root {
+  --toolbarbutton-border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  --panel-menuitem-border-radius: 0px !important;
+  --popup-border-radius: 0px !important;
+  --button-border-radius: 0px !important;
+  --card-border-radius: 0px !important;
+  --checkbox-border-radius: 0px !important;
+  --input-text-border-radius: 0px !important;
+  --input-search-border-radius: 0px !important;
+  --menuitem-border-radius: 0px !important;
+  --urlbar-border-radius: 0px !important;
+  --urlbar-inner-border-radius: 0px !important;
+  --urlbarview-border-radius: 0px !important;
+  --urlbar-selection-border-radius: 0px !important;
+  --border-radius-xsmall: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+  --border-radius-xxlarge: 0px !important;
+}
+
+:root,
+#sidebar-container {
+  --chrome-block-radius: 0px !important;
+}
+
+.urlbar-background,
+.tabbrowser-tab,
+.tab-background,
+#navigator-toolbox,
+#browser,
+.chrome-block,
+#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer,
+#tabbrowser-tabbox {
+  border-radius: 0px !important;
+}

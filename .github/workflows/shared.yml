@@ -30,9 +30,9 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install Tack
-        run: nix profile install github:manic-systems/tack
+        run: nix profile add github:manic-systems/tack
 
-      - name: Materialize Tack patches
+      - name: Materialise Tack patches
         run: tack materialize
 
       - name: Run flake checks
