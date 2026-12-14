@@ -50,13 +50,28 @@
       };
 
       config = {
+        # While firefox does have a userChrome option on homemanager,
+        # it will throw clobbering errors when updating, which is annoying.
+        # this is the next best way to do it unfortunately.
+        home.file = {
+          ".config/mozilla/firefox/user/chrome/userChrome.css" = {
+            source = ./userChrome.css;
+            force = true;
+          };
+
+          ".config/mozilla/firefox/user/content/userContent.css" = {
+            source = ./userContent.css;
+            force = true;
+          };
+        };
+
         programs.firefox = {
           enable = true;
           inherit (cfg) configPath package languagePacks;
           profiles = {
             user = {
-              userChrome = builtins.readFile ./userChrome.css;
-              userContent = builtins.readFile ./userContent.css;
+              #userChrome = builtins.readFile ./userChrome.css;
+              #userContent = builtins.readFile ./userContent.css;
               search = {
                 force = true;
                 default = "ddg";
